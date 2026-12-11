@@ -1,0 +1,147 @@
+{
+  "spawn_room": "room.place",
+  "respawn": { "room": "room.place", "hp": 50 },
+
+  "locations": {
+    "room.place": {
+      "name": "Place du village",
+      "description": "Le cœur de Brumeval. Une fontaine moussue trône au centre, entourée de maisons aux volets clos. Au loin, la brume s'accroche à la lisière des bois.",
+      "exits": { "north": "room.auberge", "south": "room.forge" },
+      "items": [],
+      "npcs": ["npc.ancienne"]
+    },
+    "room.auberge": {
+      "name": "Auberge du Sanglier",
+      "description": "Une salle basse et enfumée où crépite un feu de cheminée. Les rares clients parlent à voix basse des bêtes sorties de la forêt.",
+      "exits": { "south": "room.place", "east": "room.moulin" },
+      "items": ["item.epee"],
+      "npcs": []
+    },
+    "room.moulin": {
+      "name": "Vieux moulin",
+      "description": "Les ailes du moulin sont immobiles. Des sacs de grain éventrés jonchent le sol, et des rires aigus résonnent entre les poutres.",
+      "exits": { "west": "room.auberge", "east": "room.pont" },
+      "items": [],
+      "npcs": ["npc.gobelins"]
+    },
+    "room.pont": {
+      "name": "Pont de pierre",
+      "description": "Un pont ancien enjambe une rivière froide. Ses pierres portent des symboles effacés que personne au village ne sait plus lire.",
+      "exits": { "west": "room.moulin", "south": "room.lisiere" },
+      "items": [],
+      "npcs": []
+    },
+    "room.lisiere": {
+      "name": "Lisière de la forêt",
+      "description": "Les premiers arbres de la forêt brumeuse se dressent comme des sentinelles. Vers l'est, un sentier s'enfonce vers une grotte sombre.",
+      "exits": { "north": "room.pont", "south": "room.clairiere", "east": "room.grotte" },
+      "items": [],
+      "npcs": []
+    },
+    "room.grotte": {
+      "name": "Grotte du Loup",
+      "description": "Une grotte humide qui sent la bête. Au fond, une lueur bleutée filtre entre les rochers.",
+      "exits": { "west": "room.lisiere" },
+      "items": ["item.minerai"],
+      "npcs": ["npc.loup"]
+    },
+    "room.clairiere": {
+      "name": "Clairière aux pierres",
+      "description": "Un cercle de pierres levées se dresse au milieu de l'herbe haute. On dit que la prophétie y fut prononcée pour la première fois.",
+      "exits": { "north": "room.lisiere", "west": "room.forge" },
+      "items": ["item.herbes"],
+      "npcs": []
+    },
+    "room.forge": {
+      "name": "Forge de Brenna",
+      "description": "La chaleur de l'enclume chasse l'humidité de la brume. Des lames inachevées pendent aux murs noircis.",
+      "exits": { "north": "room.place", "east": "room.clairiere" },
+      "items": [],
+      "npcs": ["npc.brenna"]
+    }
+  },
+
+  "items": {
+    "item.epee": {
+      "name": "Épée rouillée",
+      "description": "Une vieille lame oubliée par un voyageur. Rouillée, mais encore tranchante."
+    },
+    "item.minerai": {
+      "name": "Minerai d'étoile",
+      "description": "Une pierre froide qui brille d'une lueur bleutée, tombée du ciel selon la légende."
+    },
+    "item.herbes": {
+      "name": "Herbes de soin",
+      "description": "Un bouquet d'herbes amères qui referment les plaies.",
+      "effect": { "heal": 30 }
+    },
+    "item.herbes_2": {
+      "name": "Baume de Brenna",
+      "description": "Un pot de baume épais préparé par la forgeronne. Il referme les plaies.",
+      "effect": { "heal": 30 }
+    },
+    "item.bouclier": {
+      "name": "Bouclier du héros",
+      "description": "Un bouclier forgé dans le minerai d'étoile. Sa surface reflète la lumière même dans la brume."
+    }
+  },
+
+  "npcs": {
+    "npc.ancienne": {
+      "name": "L'Ancienne",
+      "description": "Une vieille femme au regard perçant, appuyée sur un bâton noueux.",
+      "hostile": false,
+      "dialogue": [
+        "La prophétie l'avait annoncé : quand la brume s'épaissit, le mal ancien s'éveille.",
+        "Les gobelins ont pris le moulin. Sans farine, le village ne passera pas l'hiver.",
+        "Brenna cherche le minerai d'étoile. Mais la grotte de l'est est gardée par le Loup Noir.",
+        "Si tes forces te quittent, les herbes de la clairière aux pierres te soigneront."
+      ]
+    },
+    "npc.brenna": {
+      "name": "Brenna",
+      "description": "La forgeronne du village, bras puissants et tablier brûlé par les étincelles.",
+      "hostile": false,
+      "dialogue": [
+        "Une lame ne vaut rien sans un bon métal, voyageur.",
+        "Le minerai d'étoile... Avec lui, je pourrais forger un bouclier digne d'un héros.",
+        "Ces gobelins au moulin me rendent folle. Chasse-les et je te récompenserai."
+      ]
+    },
+    "npc.gobelins": {
+      "name": "Gobelins pillards",
+      "description": "Une bande de petites créatures aux dents pointues, armées de couteaux ébréchés.",
+      "hostile": true,
+      "dialogue": ["Hé hé ! Encore un qui veut se faire couper en morceaux !"],
+      "hp": 30,
+      "damage": 5,
+      "respawn_seconds": 60
+    },
+    "npc.loup": {
+      "name": "Loup Noir",
+      "description": "Un loup immense au pelage d'encre, dont les yeux brillent dans l'obscurité.",
+      "hostile": true,
+      "dialogue": ["Le loup gronde sourdement et découvre ses crocs."],
+      "hp": 80,
+      "damage": 12,
+      "respawn_seconds": 300
+    }
+  },
+
+  "quests": [
+    {
+      "id": "quest.minerai",
+      "giver": "npc.brenna",
+      "description": "Le Minerai d'étoile : rapporte à Brenna le minerai caché dans la Grotte du Loup.",
+      "objective": { "type": "deliver", "item": "item.minerai" },
+      "reward": "item.bouclier"
+    },
+    {
+      "id": "quest.moulin",
+      "giver": "npc.brenna",
+      "description": "Le Moulin libéré : chasse les gobelins pillards qui occupent le vieux moulin.",
+      "objective": { "type": "defeat", "npc": "npc.gobelins" },
+      "reward": "item.herbes_2"
+    }
+  ]
+}
